@@ -313,11 +313,23 @@ const ArtewaApp = () => {
   if (currentScreen === 'splash') {
     return (
       <SafeAreaView style={styles.splashContainer}>
-        <WaterBackground />
+        {/* Water Background Elements */}
+        <View style={styles.waterBg1} />
+        <View style={styles.waterBg2} />
+        <View style={styles.waterBg3} />
+        <View style={styles.bubble1} />
+        <View style={styles.bubble2} />
+        <View style={styles.bubble3} />
+        
         <View style={styles.splashContent}>
-          <WaterText text="ارتواء" fontSize={40} />
+          {/* Water-styled Title */}
+          <View style={styles.waterTitleContainer}>
+            <Text style={styles.waterTitle}>ارتواء</Text>
+            <View style={styles.waterDrop1} />
+            <View style={styles.waterDrop2} />
+          </View>
           <Text style={styles.splashSubtitle}>للاستثمار في سلطنة عمان</Text>
-          <ActivityIndicator size="large" color="#0066CC" style={styles.splashLoader} />
+          <ActivityIndicator size="large" color="#0288D1" style={styles.splashLoader} />
         </View>
       </SafeAreaView>
     );
