@@ -48,8 +48,10 @@ class ArtewaAPITester:
     def test_user_registration(self):
         """Test user registration with Arabic data"""
         try:
+            import time
+            timestamp = int(time.time())
             user_data = {
-                "email": "ahmed.alomani@example.com",
+                "email": f"ahmed.alomani.{timestamp}@example.com",
                 "password": "SecurePass123!",
                 "name": "أحمد العماني",
                 "phone": "+968 9123 4567",
