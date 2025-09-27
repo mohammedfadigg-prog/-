@@ -307,9 +307,7 @@ const ArtewaApp = () => {
     setOrders([]);
   };
 
-  // Import water components
-  const WaterBackground = require('../components/WaterBackground').default;
-  const WaterText = require('../components/WaterText').default;
+  // Simple water design without complex animations
 
   // Splash Screen
   if (currentScreen === 'splash') {
