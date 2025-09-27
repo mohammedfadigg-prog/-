@@ -339,13 +339,16 @@ const ArtewaApp = () => {
   if (currentScreen === 'auth') {
     return (
       <SafeAreaView style={styles.container}>
+        <WaterBackground />
         <KeyboardAvoidingView 
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           style={styles.authContainer}
         >
           <ScrollView contentContainerStyle={styles.authContent}>
-            <Text style={styles.authTitle}>ارتواء العالمية</Text>
-            <Text style={styles.authSubtitle}>للاستثمار في سلطنة عمان</Text>
+            <View style={styles.authHeader}>
+              <WaterText text="ارتواء" fontSize={36} />
+              <Text style={styles.authSubtitle}>للاستثمار في سلطنة عمان</Text>
+            </View>
             
             <View style={styles.authForm}>
               <TextInput
