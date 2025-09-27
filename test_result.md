@@ -107,51 +107,63 @@ user_problem_statement: "تطبيق ارتواء العالمية للاستثم
 backend:
   - task: "User Authentication (Register/Login)"
     implemented: true
-    working: "NA"
+    working: true
     file: "server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
           agent: "main"
           comment: "Implemented registration and login endpoints with JWT authentication"
+        - working: true
+          agent: "testing"
+          comment: "✅ TESTED: User registration and login working correctly. JWT tokens generated and validated properly. Arabic text support confirmed. Fixed JWT exception handling issue (jwt.InvalidTokenError)."
 
   - task: "Services Management API"
     implemented: true
-    working: "NA"
+    working: true
     file: "server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
           agent: "main"
           comment: "Created services CRUD with 10% profit margin calculation"
+        - working: true
+          agent: "testing"
+          comment: "✅ TESTED: Services API working correctly. GET /api/services returns services list. POST /api/services creates new services with proper 10% profit margin calculation (150 OMR base → 165 OMR final). Arabic service names supported."
 
   - task: "Orders Management API"
     implemented: true
-    working: "NA"
+    working: true
     file: "server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
           agent: "main"
           comment: "Order creation with delivery cost calculation based on distance from Muscat"
+        - working: true
+          agent: "testing"
+          comment: "✅ TESTED: Orders API working correctly. POST /api/orders creates orders with GPS-based delivery cost calculation (tested Salalah location ~900km from Muscat = 595 OMR delivery cost). GET /api/orders/my returns user orders. Authentication required and working."
 
   - task: "Reviews System API"
     implemented: true
-    working: "NA"
+    working: true
     file: "server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
           agent: "main"
           comment: "Basic review system for completed orders"
+        - working: true
+          agent: "testing"
+          comment: "✅ TESTED: Reviews API working correctly. POST /api/reviews creates reviews for orders with rating (1-5) and Arabic comments. Proper validation for order ownership and duplicate review prevention."
 
 frontend:
   - task: "Authentication UI (Login/Register)"
