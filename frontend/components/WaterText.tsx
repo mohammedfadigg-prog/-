@@ -1,15 +1,5 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { View, StyleSheet, Text } from 'react-native';
-import Animated, {
-  useSharedValue,
-  useAnimatedStyle,
-  withRepeat,
-  withTiming,
-  interpolate,
-  withSequence,
-  Easing
-} from 'react-native-reanimated';
-import Svg, { Path, Defs, LinearGradient, Stop, Text as SvgText, TSpan } from 'react-native-svg';
 
 interface WaterTextProps {
   text: string;
