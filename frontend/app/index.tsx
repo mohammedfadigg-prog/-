@@ -317,12 +317,17 @@ const ArtewaApp = () => {
     setOrders([]);
   };
 
+  // Import water components
+  const WaterBackground = require('../components/WaterBackground').default;
+  const WaterText = require('../components/WaterText').default;
+
   // Splash Screen
   if (currentScreen === 'splash') {
     return (
       <SafeAreaView style={styles.splashContainer}>
+        <WaterBackground />
         <View style={styles.splashContent}>
-          <Text style={styles.splashTitle}>ارتواء العالمية</Text>
+          <WaterText text="ارتواء" fontSize={40} />
           <Text style={styles.splashSubtitle}>للاستثمار في سلطنة عمان</Text>
           <ActivityIndicator size="large" color="#0066CC" style={styles.splashLoader} />
         </View>
