@@ -20,6 +20,9 @@ class ArtewaAPITester:
         self.user_id = None
         self.service_id = None
         self.order_id = None
+        import time
+        self.timestamp = int(time.time())
+        self.test_email = f"ahmed.alomani.{self.timestamp}@example.com"
         
     def log_test(self, test_name, success, details=""):
         status = "✅ PASS" if success else "❌ FAIL"
