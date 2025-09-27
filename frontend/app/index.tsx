@@ -553,7 +553,7 @@ const styles = StyleSheet.create({
   },
   splashContainer: {
     flex: 1,
-    backgroundColor: '#0066CC',
+    backgroundColor: 'white',
     justifyContent: 'center',
     alignItems: 'center',
   },
