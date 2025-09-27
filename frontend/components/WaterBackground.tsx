@@ -1,71 +1,21 @@
-import React, { useEffect, useRef } from 'react';
-import { View, StyleSheet, Dimensions, Animated } from 'react-native';
+import React from 'react';
+import { View, StyleSheet, Dimensions } from 'react-native';
 
 const { width, height } = Dimensions.get('window');
 
 const WaterBackground = () => {
-  const wave1 = useRef(new Animated.Value(0)).current;
-  const wave2 = useRef(new Animated.Value(0)).current;
-  const wave3 = useRef(new Animated.Value(0)).current;
-
-  useEffect(() => {
-    const createWaveAnimation = (animatedValue: any, duration: number) => {
-      return Animated.loop(
-        Animated.sequence([
-          Animated.timing(animatedValue, {
-            toValue: 1,
-            duration: duration,
-            useNativeDriver: true,
-          }),
-          Animated.timing(animatedValue, {
-            toValue: 0,
-            duration: duration,
-            useNativeDriver: true,
-          }),
-        ])
-      );
-    };
-
-    createWaveAnimation(wave1, 3000).start();
-    createWaveAnimation(wave2, 4000).start();
-    createWaveAnimation(wave3, 5000).start();
-  }, []);
-
-  const WaveCircle = ({ animatedValue, color, size, delay }: any) => (
-    <Animated.View
-      style={[
-        styles.waveCircle,
-        {
-          backgroundColor: color,
-          width: size,
-          height: size,
-          borderRadius: size / 2,
-          transform: [
-            {
-              scale: animatedValue.interpolate({
-                inputRange: [0, 1],
-                outputRange: [0.5, 1.5],
-              }),
-            },
-          ],
-          opacity: animatedValue.interpolate({
-            inputRange: [0, 1],
-            outputRange: [0.3, 0],
-          }),
-        },
-      ]}
-    />
-  );
-
   return (
     <View style={styles.container}>
-      {/* Gradient Background */}
-      <View style={styles.gradientBackground} />
+      {/* Main gradient background */}
+      <View style={styles.gradient1} />
+      <View style={styles.gradient2} />
+      <View style={styles.gradient3} />
       
-      {/* Animated Circles for Water Effect */}
-      <WaveCircle animatedValue={wave1} color="#4FC3F7" size={300} delay={0} />
-      <WaveCircle animatedValue={wave2} color="#29B6F6" size={250} delay={1000} />
-      <WaveCircle animatedValue={wave3} color="#0288D1" size={200} delay={2000} />
+      {/* Water bubbles effect */}
+      <View style={styles.bubble1} />
+      <View style={styles.bubble2} />
+      <View style={styles.bubble3} />
+      <View style={styles.bubble4} />
     </View>
   );
 };
