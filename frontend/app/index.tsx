@@ -11,11 +11,22 @@ import {
   Platform,
   TextInput,
   KeyboardAvoidingView,
-  ActivityIndicator
+  ActivityIndicator,
+  Dimensions
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '@expo/vector-icons';
 import * as Location from 'expo-location';
+import Animated, {
+  useSharedValue,
+  useAnimatedStyle,
+  withRepeat,
+  withTiming,
+  interpolate,
+  withSequence,
+  Easing
+} from 'react-native-reanimated';
+import Svg, { Path, Defs, LinearGradient, Stop } from 'react-native-svg';
 
 // Types
 interface User {
