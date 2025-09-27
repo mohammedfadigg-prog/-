@@ -14,7 +14,7 @@ def test_jwt_debug():
     
     # First register a user
     user_data = {
-        "email": "test.jwt@example.com",
+        "email": "test.jwt2@example.com",
         "password": "TestPass123!",
         "name": "JWT Test User",
         "phone": "+968 9999 9999",
