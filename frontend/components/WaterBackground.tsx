@@ -4,72 +4,68 @@ import { View, StyleSheet, Dimensions, Animated } from 'react-native';
 const { width, height } = Dimensions.get('window');
 
 const WaterBackground = () => {
-  const wave1 = useSharedValue(0);
-  const wave2 = useSharedValue(0);
-  const wave3 = useSharedValue(0);
+  const wave1 = useRef(new Animated.Value(0)).current;
+  const wave2 = useRef(new Animated.Value(0)).current;
+  const wave3 = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
-    wave1.value = withRepeat(
-      withTiming(1, { duration: 3000, easing: Easing.inOut(Easing.sin) }),
-      -1,
-      true
-    );
-    wave2.value = withRepeat(
-      withTiming(1, { duration: 4000, easing: Easing.inOut(Easing.sin) }),
-      -1,
-      true
-    );
-    wave3.value = withRepeat(
-      withTiming(1, { duration: 5000, easing: Easing.inOut(Easing.sin) }),
-      -1,
-      true
-    );
+    const createWaveAnimation = (animatedValue: any, duration: number) => {
+      return Animated.loop(
+        Animated.sequence([
+          Animated.timing(animatedValue, {
+            toValue: 1,
+            duration: duration,
+            useNativeDriver: true,
+          }),
+          Animated.timing(animatedValue, {
+            toValue: 0,
+            duration: duration,
+            useNativeDriver: true,
+          }),
+        ])
+      );
+    };
+
+    createWaveAnimation(wave1, 3000).start();
+    createWaveAnimation(wave2, 4000).start();
+    createWaveAnimation(wave3, 5000).start();
   }, []);
 
-  const wave1Style = useAnimatedStyle(() => ({
-    transform: [
-      { translateX: interpolate(wave1.value, [0, 1], [0, -width]) },
-    ],
-    opacity: 0.3,
-  }));
-
-  const wave2Style = useAnimatedStyle(() => ({
-    transform: [
-      { translateX: interpolate(wave2.value, [0, 1], [0, width]) },
-    ],
-    opacity: 0.2,
-  }));
-
-  const wave3Style = useAnimatedStyle(() => ({
-    transform: [
-      { translateX: interpolate(wave3.value, [0, 1], [0, -width * 0.5]) },
-    ],
-    opacity: 0.1,
-  }));
-
-  const WaveShape = ({ animatedStyle, color }: any) => (
-    <Animated.View style={[styles.wave, animatedStyle]}>
-      <Svg width={width * 2} height={height} viewBox={`0 0 ${width * 2} ${height}`}>
-        <Defs>
-          <LinearGradient id={`gradient-${color}`} x1="0%" y1="0%" x2="100%" y2="100%">
-            <Stop offset="0%" stopColor={color} stopOpacity="0.8" />
-            <Stop offset="50%" stopColor={color} stopOpacity="0.4" />
-            <Stop offset="100%" stopColor={color} stopOpacity="0.1" />
-          </LinearGradient>
-        </Defs>
-        <Path
-          d={`M 0 ${height * 0.7} Q ${width * 0.25} ${height * 0.6} ${width * 0.5} ${height * 0.7} T ${width} ${height * 0.7} T ${width * 1.5} ${height * 0.7} T ${width * 2} ${height * 0.7} L ${width * 2} ${height} L 0 ${height} Z`}
-          fill={`url(#gradient-${color})`}
-        />
-      </Svg>
-    </Animated.View>
+  const WaveCircle = ({ animatedValue, color, size, delay }: any) => (
+    <Animated.View
+      style={[
+        styles.waveCircle,
+        {
+          backgroundColor: color,
+          width: size,
+          height: size,
+          borderRadius: size / 2,
+          transform: [
+            {
+              scale: animatedValue.interpolate({
+                inputRange: [0, 1],
+                outputRange: [0.5, 1.5],
+              }),
+            },
+          ],
+          opacity: animatedValue.interpolate({
+            inputRange: [0, 1],
+            outputRange: [0.3, 0],
+          }),
+        },
+      ]}
+    />
   );
 
   return (
     <View style={styles.container}>
-      <WaveShape animatedStyle={wave1Style} color="#4FC3F7" />
-      <WaveShape animatedStyle={wave2Style} color="#29B6F6" />
-      <WaveShape animatedStyle={wave3Style} color="#0288D1" />
+      {/* Gradient Background */}
+      <View style={styles.gradientBackground} />
+      
+      {/* Animated Circles for Water Effect */}
+      <WaveCircle animatedValue={wave1} color="#4FC3F7" size={300} delay={0} />
+      <WaveCircle animatedValue={wave2} color="#29B6F6" size={250} delay={1000} />
+      <WaveCircle animatedValue={wave3} color="#0288D1" size={200} delay={2000} />
     </View>
   );
 };
