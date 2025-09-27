@@ -584,6 +584,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: 24,
   },
+  authHeader: {
+    alignItems: 'center',
+    marginBottom: 32,
+  },
   authTitle: {
     fontSize: 28,
     fontWeight: 'bold',
@@ -593,9 +597,10 @@ const styles = StyleSheet.create({
   },
   authSubtitle: {
     fontSize: 16,
-    color: '#666',
+    color: '#0288D1',
     textAlign: 'center',
-    marginBottom: 32,
+    marginTop: 8,
+    fontWeight: '500',
   },
   authForm: {
     gap: 16,
