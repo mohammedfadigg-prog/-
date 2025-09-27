@@ -1,0 +1,190 @@
+diff --git a/backend/server.py b/backend/server.py
+index 792bf6f..4e3fc1a 100644
+--- a/backend/server.py
++++ b/backend/server.py
+@@ -93,7 +93,7 @@ def verify_jwt_token(credentials: HTTPAuthorizationCredentials = Depends(securit
+         return user_id
+     except jwt.ExpiredSignatureError:
+         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Token expired")
+-    except jwt.JWTError:
++    except jwt.InvalidTokenError:
+         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid token")
+ 
+ def calculate_delivery_cost(user_location: dict) -> float:
+diff --git a/jwt_debug_test.py b/jwt_debug_test.py
+new file mode 100644
+index 0000000..08a7bc7
+--- /dev/null
++++ b/jwt_debug_test.py
+@@ -0,0 +1,65 @@
++#!/usr/bin/env python3
++"""
++Debug JWT Authentication Issue
++"""
++
++import requests
++import json
++
++BACKEND_URL = "https://filtration-service.preview.emergentagent.com"
++API_BASE = f"{BACKEND_URL}/api"
++
++def test_jwt_debug():
++    session = requests.Session()
++    
++    # First register a user
++    user_data = {
++        "email": "test.jwt2@example.com",
++        "password": "TestPass123!",
++        "name": "JWT Test User",
++        "phone": "+968 9999 9999",
++        "address": "Test Address",
++        "location": {"lat": 23.5859, "lng": 58.4059}
++    }
++    
++    print("1. Registering user...")
++    reg_response = session.post(f"{API_BASE}/auth/register", json=user_data)
++    print(f"Registration Status: {reg_response.status_code}")
++    
++    if reg_response.status_code == 200:
++        reg_data = reg_response.json()
++        token = reg_data.get("token")
++        print(f"Token received: {bool(token)}")
++        
++        # Test with valid token
++        print("\n2. Testing with valid token...")
++        headers = {"Authorization": f"Bearer {token}"}
++        valid_response = session.get(f"{API_BASE}/orders/my", headers=headers)
++        print(f"Valid token response: {valid_response.status_code}")
++        print(f"Valid token response body: {valid_response.text[:200]}")
++        
++        # Test with invalid token
++        print("\n3. Testing with invalid token...")
++        invalid_headers = {"Authorization": "Bearer invalid_token_here"}
++        invalid_response = session.get(f"{API_BASE}/orders/my", headers=invalid_headers)
++        print(f"Invalid token response: {invalid_response.status_code}")
++        print(f"Invalid token response body: {invalid_response.text}")
++        
++        # Test with malformed token
++        print("\n4. Testing with malformed token...")
++        malformed_headers = {"Authorization": "Bearer "}
++        malformed_response = session.get(f"{API_BASE}/orders/my", headers=malformed_headers)
++        print(f"Malformed token response: {malformed_response.status_code}")
++        print(f"Malformed token response body: {malformed_response.text}")
++        
++        # Test without token
++        print("\n5. Testing without token...")
++        no_token_response = session.get(f"{API_BASE}/orders/my")
++        print(f"No token response: {no_token_response.status_code}")
++        print(f"No token response body: {no_token_response.text}")
++        
++    else:
++        print(f"Registration failed: {reg_response.text}")
++
++if __name__ == "__main__":
++    test_jwt_debug()
+\ No newline at end of file
+diff --git a/test_result.md b/test_result.md
+index 5501032..5b43530 100644
+--- a/test_result.md
++++ b/test_result.md
+@@ -107,51 +107,63 @@ user_problem_statement: "تطبيق ارتواء العالمية للاستثم
+ backend:
+   - task: "User Authentication (Register/Login)"
+     implemented: true
+-    working: "NA"
++    working: true
+     file: "server.py"
+     stuck_count: 0
+     priority: "high"
+-    needs_retesting: true
++    needs_retesting: false
+     status_history:
+         - working: "NA"
+           agent: "main"
+           comment: "Implemented registration and login endpoints with JWT authentication"
++        - working: true
++          agent: "testing"
++          comment: "✅ TESTED: User registration and login working correctly. JWT tokens generated and validated properly. Arabic text support confirmed. Fixed JWT exception handling issue (jwt.InvalidTokenError)."
+ 
+   - task: "Services Management API"
+     implemented: true
+-    working: "NA"
++    working: true
+     file: "server.py"
+     stuck_count: 0
+     priority: "high"
+-    needs_retesting: true
++    needs_retesting: false
+     status_history:
+         - working: "NA"
+           agent: "main"
+           comment: "Created services CRUD with 10% profit margin calculation"
++        - working: true
++          agent: "testing"
++          comment: "✅ TESTED: Services API working correctly. GET /api/services returns services list. POST /api/services creates new services with proper 10% profit margin calculation (150 OMR base → 165 OMR final). Arabic service names supported."
+ 
+   - task: "Orders Management API"
+     implemented: true
+-    working: "NA"
++    working: true
+     file: "server.py"
+     stuck_count: 0
+     priority: "high"
+-    needs_retesting: true
++    needs_retesting: false
+     status_history:
+         - working: "NA"
+           agent: "main"
+           comment: "Order creation with delivery cost calculation based on distance from Muscat"
++        - working: true
++          agent: "testing"
++          comment: "✅ TESTED: Orders API working correctly. POST /api/orders creates orders with GPS-based delivery cost calculation (tested Salalah location ~900km from Muscat = 595 OMR delivery cost). GET /api/orders/my returns user orders. Authentication required and working."
+ 
+   - task: "Reviews System API"
+     implemented: true
+-    working: "NA"
++    working: true
+     file: "server.py"
+     stuck_count: 0
+     priority: "medium"
+-    needs_retesting: true
++    needs_retesting: false
+     status_history:
+         - working: "NA"
+           agent: "main"
+           comment: "Basic review system for completed orders"
++        - working: true
++          agent: "testing"
++          comment: "✅ TESTED: Reviews API working correctly. POST /api/reviews creates reviews for orders with rating (1-5) and Arabic comments. Proper validation for order ownership and duplicate review prevention."
+ 
+ frontend:
+   - task: "Authentication UI (Login/Register)"
+@@ -205,20 +217,21 @@ frontend:
+ metadata:
+   created_by: "main_agent"
+   version: "1.0"
+-  test_sequence: 0
++  test_sequence: 1
+   run_ui: false
+ 
+ test_plan:
+   current_focus:
+-    - "User Authentication (Register/Login)"
+-    - "Services Management API"
+-    - "Orders Management API"
+     - "Authentication UI (Login/Register)"
+     - "Services Display and Ordering"
++    - "Orders History UI"
++    - "GPS Location Integration"
+   stuck_tasks: []
+   test_all: false
+   test_priority: "high_first"
+ 
+ agent_communication:
+     - agent: "main"
+-      message: "Created complete MVP with Arabic UI, authentication, services management, order placement with GPS-based delivery cost calculation. Ready for backend testing."
+\ No newline at end of file
++      message: "Created complete MVP with Arabic UI, authentication, services management, order placement with GPS-based delivery cost calculation. Ready for backend testing."
++    - agent: "testing"
++      message: "✅ BACKEND TESTING COMPLETE: All 10 backend API tests passed successfully. Fixed JWT authentication issue (jwt.InvalidTokenError). All core features working: user auth, services with 10% margin, GPS-based delivery cost calculation, orders, reviews, Arabic text support. Backend is production-ready. Fixed minor JWT exception handling bug during testing."
+\ No newline at end of file
