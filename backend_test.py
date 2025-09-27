@@ -89,7 +89,7 @@ class ArtewaAPITester:
         """Test user login"""
         try:
             login_data = {
-                "email": f"ahmed.alomani.{timestamp}@example.com",
+                "email": self.test_email,
                 "password": "SecurePass123!"
             }
             
