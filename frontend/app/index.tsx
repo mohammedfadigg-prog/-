@@ -339,14 +339,23 @@ const ArtewaApp = () => {
   if (currentScreen === 'auth') {
     return (
       <SafeAreaView style={styles.container}>
-        <WaterBackground />
+        {/* Water Background Elements */}
+        <View style={styles.waterBg1} />
+        <View style={styles.waterBg2} />
+        <View style={styles.bubble1} />
+        <View style={styles.bubble2} />
+        
         <KeyboardAvoidingView 
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           style={styles.authContainer}
         >
           <ScrollView contentContainerStyle={styles.authContent}>
             <View style={styles.authHeader}>
-              <WaterText text="ارتواء" fontSize={36} />
+              <View style={styles.waterTitleContainer}>
+                <Text style={styles.waterTitle}>ارتواء</Text>
+                <View style={styles.waterDrop1} />
+                <View style={styles.waterDrop2} />
+              </View>
               <Text style={styles.authSubtitle}>للاستثمار في سلطنة عمان</Text>
             </View>
             
