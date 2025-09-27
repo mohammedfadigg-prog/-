@@ -78,10 +78,16 @@ const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
     backgroundColor: 'white',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  wave: {
+  gradientBackground: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'white',
+    opacity: 0.9,
+  },
+  waveCircle: {
     position: 'absolute',
-    bottom: 0,
   },
 });
 
